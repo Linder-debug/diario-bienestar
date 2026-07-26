@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario de Bienestar</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🌿 Diario de Bienestar</h1>
+            <p class="subtitle">Graba tu estado de ánimo diario con tu voz</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Recording Section -->
+            <section class="card recording-section">
+                <h2>📝 ¿Cómo te sientes hoy?</h2>
+                <p class="section-description">Presiona el botón y háblame de ti.</p>
+
+                <div class="recording-controls">
+                    <button id="btn-record" class="btn btn-record" aria-label="Grabar audio">
+                        <span class="btn-icon">🎙️</span>
+                        <span class="btn-text">Grabar</span>
+                    </button>
+                    <button id="btn-stop" class="btn btn-stop" disabled aria-label="Detener grabación">
+                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-text">Detener</span>
+                    </button>
+                </div>
+
+                <div id="recording-status" class="recording-status hidden">
+                    <div class="pulse-dot"></div>
+                    <span>Grabando... Habla ahora</span>
+                </div>
+
+                <div id="timer" class="timer hidden">00:00</div>
+            </section>
+
+            <!-- Transcription Section -->
+            <section class="card transcription-section hidden" id="transcription-section">
+                <h2>💬 Transcripción</h2>
+                <div id="transcription-text" class="transcription-text">
+                    <p class="placeholder-text">Tu texto aparecerá aquí...</p>
+                </div>
+                <textarea id="manual-input" class="transcription-text manual-input" style="display:none;" placeholder="Escribe aquí tu estado de ánimo (sin conexión)" rows="4"></textarea>
+                <button id="btn-analyze" class="btn btn-analyze" disabled>
+                    <span class="btn-icon">🔍</span>
+                    <span class="btn-text">Analizar Sentimiento</span>
+                </button>
+            </section>
+
+            <!-- Sentiment Result Section -->
+            <section class="card sentiment-section hidden" id="sentiment-section">
+                <h2>🧠 Análisis de Sentimiento</h2>
+                <div id="sentiment-result" class="sentiment-result">
+                    <div class="sentiment-emoji" id="sentiment-emoji"></div>
+                    <div class="sentiment-label" id="sentiment-label"></div>
+                    <div class="sentiment-score" id="sentiment-score"></div>
+                </div>
+                <button id="btn-save" class="btn btn-save">
+                    <span class="btn-icon">💾</span>
+                    <span class="btn-text">Guardar en Diario</span>
+                </button>
+            </section>
+
+            <!-- Recommendations Section -->
+            <section class="card recommendations-section hidden" id="recommendations-section">
+                <h2>🎬🎵 Recomendaciones para hoy</h2>
+                <div id="recommendations-content" class="recommendations-content">
+                    <div class="recommendations-movies">
+                        <h3>🎬 Películas</h3>
+                        <div id="movies-list" class="movies-list"></div>
+                    </div>
+                    <div class="recommendations-music">
+                        <h3>🎵 Música</h3>
+                        <div id="music-list" class="music-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <section class="card loading-section hidden" id="loading-section">
+                <div class="loading-spinner"></div>
+                <p id="loading-text">Cargando modelo de IA...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- Mood Charts Section -->
+            <section class="card charts-section" id="charts-section">
+                <h2>📊 Evolución de tu ánimo</h2>
+                <div class="chart-tabs">
+                    <button class="chart-tab active" data-chart="line" id="tab-line">Línea de tiempo</button>
+                    <button class="chart-tab" data-chart="pie" id="tab-pie">Distribución</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mood-line-chart"></canvas>
+                    <canvas id="mood-pie-chart" class="hidden"></canvas>
+                </div>
+                <p id="chart-empty" class="placeholder-text hidden">Necesitas al menos 2 entradas para ver tu evolución.</p>
+            </section>
+
+            <!-- History Section -->
+            <section class="card history-section">
+                <h2>📅 Historial</h2>
+                <div id="history-list" class="history-list">
+                    <p class="placeholder-text">Aún no hay entradas. ¡Graba tu primera nota de bienestar!</p>
+                </div>
+            </section>
+
+            <!-- Reminders Section -->
+            <section class="card reminders-section" id="reminders-section">
+                <h2>🔔 Recordatorio diario</h2>
+                <p class="section-description">Configura una hora para recordarte escribir en tu diario.</p>
+                <div class="reminder-controls">
+                    <input type="time" id="reminder-time" value="20:00" class="reminder-time-input" />
+                    <button id="btn-set-reminder" class="btn btn-record">
+                        <span class="btn-icon">🔔</span>
+                        <span class="btn-text">Activar recordatorio</span>
+                    </button>
+                </div>
+                <p id="reminder-status" class="reminder-status hidden"></p>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Diario de Bienestar &mdash; Tus datos se guardan localmente en tu navegador 🔒</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
